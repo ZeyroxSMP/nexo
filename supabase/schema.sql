@@ -153,7 +153,7 @@ drop policy if exists "Members can view memberships" on public.server_members;
 create policy "Members can view memberships" on public.server_members for select to authenticated
 using (public.is_server_member(server_id));
 drop policy if exists "Users can join as themselves" on public.server_members;
-create policy "Users can join as themselves" on public.server_members for insert to authenticated with check (user_id = auth.uid() and role = 'member');
+-- Membership can only be added through the join_server/create_server RPC functions.
 drop policy if exists "Users can leave or owners can remove" on public.server_members;
 create policy "Users can leave or owners can remove" on public.server_members for delete to authenticated
 using (user_id = auth.uid() or exists(select 1 from public.servers s where s.id = server_id and s.owner_id = auth.uid()));
@@ -210,3 +210,9 @@ begin
   alter publication supabase_realtime add table public.server_members;
 exception when duplicate_object then null;
 end $$;
+
+-- Only authenticated users may call the server creation and invite-join functions.
+revoke all on function public.create_server(text) from public, anon;
+grant execute on function public.create_server(text) to authenticated;
+revoke all on function public.join_server(text) from public, anon;
+grant execute on function public.join_server(text) to authenticated;
