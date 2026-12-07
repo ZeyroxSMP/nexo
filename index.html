@@ -28,7 +28,7 @@
 <div class="app">
  <aside class="rail" aria-label="NEXO servers"><div class="brand" title="NEXO home">N</div><div class="rail-line"></div><div id="serverList"></div><button class="server add" id="addServer" title="Create server">+</button><button class="server" id="joinServer" title="Join with invite code">↗</button></aside>
  <aside class="sidebar">
-  <div class="workspace"><div>NEXO<small>Your space to connect</small></div><span style="color:var(--muted)">⌄</span></div>
+  <div class="workspace"><div id="workspaceName">NEXO</div><small>Your space to connect</small></div><span style="color:var(--muted)">⌄</span></div>
   <div class="side-scroll">
    <div class="section">DIRECT MESSAGES <button id="addFriend" title="Add a friend">＋</button></div>
    <button class="nav-item active" data-view="general"><span>✉</span> NEXO Lounge</button>
@@ -66,7 +66,7 @@ function hideAuth(){ $("#authScreen").style.display="none"; }
 function showModal(title,desc,placeholder,mode){modalMode=mode;$("#modalTitle").textContent=title;$("#modalText").textContent=desc;modalInput.placeholder=placeholder;modalInput.value="";modal.classList.add("show");modalInput.focus()}
 function closeModal(){modal.classList.remove("show")}
 function displayMessage(m){
- const row=document.createElement("div");row.className="message";
+ const row=document.createElement("div");row.className="message";row.dataset.message=m.id;
  const av=document.createElement("div");av.className="avatar";av.textContent=(m.profiles?.display_name||m.profiles?.username||"U").slice(0,1).toUpperCase();
  const body=document.createElement("div");body.className="msg-content";
  const head=document.createElement("div");head.className="msg-head";
