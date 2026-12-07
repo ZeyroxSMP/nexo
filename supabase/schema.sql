@@ -104,7 +104,7 @@ as $func$ select exists(select 1 from public.server_members where server_id = p_
 
 create or replace function public.is_server_admin(p_server_id uuid, p_user_id uuid default auth.uid())
 returns boolean language sql stable security definer set search_path = public
-as $ select exists(select 1 from public.server_members where server_id = p_server_id and user_id = p_user_id and role in ('owner','admin')); $;
+as $func$ select exists(select 1 from public.server_members where server_id = p_server_id and user_id = p_user_id and role in ('owner','admin')); $func$;
 
 -- Create a server and its default channels atomically.
 create or replace function public.create_server(p_name text)
