@@ -97,10 +97,51 @@ create policy "Profiles visible to signed-in users" on public.profiles for selec
 drop policy if exists "Users update own profile" on public.profiles;
 create policy "Users update own profile" on public.profiles for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
 
+-- Security-definer helpers avoid recursive membership RLS checks.
+create or replace function public.is_server_member(p_server_id uuid, p_user_id uuid default auth.uid())
+returns boolean language sql stable security definer set search_path = public
+as $ select exists(select 1 from public.server_members where server_id = p_server_id and user_id = p_user_id); $;
+
+create or replace function public.is_server_admin(p_server_id uuid, p_user_id uuid default auth.uid())
+returns boolean language sql stable security definer set search_path = public
+as $ select exists(select 1 from public.server_members where server_id = p_server_id and user_id = p_user_id and role in ('owner','admin')); $;
+
+-- Create a server and its default channels atomically.
+create or replace function public.create_server(p_name text)
+returns uuid language plpgsql security definer set search_path = public
+as $
+declare new_server_id uuid;
+begin
+  if auth.uid() is null then raise exception 'Sign in required'; end if;
+  if char_length(trim(p_name)) not between 1 and 48 then raise exception 'Server name must be 1-48 characters'; end if;
+  insert into public.servers(name, owner_id) values(trim(p_name), auth.uid()) returning id into new_server_id;
+  insert into public.server_members(server_id,user_id,role) values(new_server_id,auth.uid(),'owner');
+  insert into public.channels(server_id,name,kind,created_by) values
+    (new_server_id,'general','text',auth.uid()),
+    (new_server_id,'Lounge','voice',auth.uid());
+  return new_server_id;
+end;
+$;
+
+-- Join a server using its invite code.
+create or replace function public.join_server(p_invite_code text)
+returns uuid language plpgsql security definer set search_path = public
+as $
+declare target_id uuid;
+begin
+  if auth.uid() is null then raise exception 'Sign in required'; end if;
+  select id into target_id from public.servers where invite_code = upper(trim(p_invite_code));
+  if target_id is null then raise exception 'Invite code not found'; end if;
+  insert into public.server_members(server_id,user_id,role) values(target_id,auth.uid(),'member')
+  on conflict (server_id,user_id) do nothing;
+  return target_id;
+end;
+$;
+
 -- Server visibility and membership.
 drop policy if exists "Members can view their servers" on public.servers;
 create policy "Members can view their servers" on public.servers for select to authenticated
-using (exists(select 1 from public.server_members sm where sm.server_id = id and sm.user_id = auth.uid()));
+using (public.is_server_member(id));
 drop policy if exists "Signed-in users create servers" on public.servers;
 create policy "Signed-in users create servers" on public.servers for insert to authenticated with check (owner_id = auth.uid());
 drop policy if exists "Owners update servers" on public.servers;
@@ -110,7 +151,7 @@ create policy "Owners delete servers" on public.servers for delete to authentica
 
 drop policy if exists "Members can view memberships" on public.server_members;
 create policy "Members can view memberships" on public.server_members for select to authenticated
-using (exists(select 1 from public.server_members mine where mine.server_id = server_id and mine.user_id = auth.uid()));
+using (public.is_server_member(server_id));
 drop policy if exists "Users can join as themselves" on public.server_members;
 create policy "Users can join as themselves" on public.server_members for insert to authenticated with check (user_id = auth.uid() and role = 'member');
 drop policy if exists "Users can leave or owners can remove" on public.server_members;
@@ -120,20 +161,20 @@ using (user_id = auth.uid() or exists(select 1 from public.servers s where s.id 
 -- Channels and messages are available only to server members.
 drop policy if exists "Members view channels" on public.channels;
 create policy "Members view channels" on public.channels for select to authenticated
-using (exists(select 1 from public.server_members sm where sm.server_id = server_id and sm.user_id = auth.uid()));
+using (public.is_server_member(server_id));
 drop policy if exists "Members create channels" on public.channels;
 create policy "Members create channels" on public.channels for insert to authenticated
-with check (created_by = auth.uid() and exists(select 1 from public.server_members sm where sm.server_id = server_id and sm.user_id = auth.uid() and sm.role in ('owner','admin')));
+with check (created_by = auth.uid() and public.is_server_admin(server_id));
 drop policy if exists "Admins delete channels" on public.channels;
 create policy "Admins delete channels" on public.channels for delete to authenticated
-using (exists(select 1 from public.server_members sm where sm.server_id = server_id and sm.user_id = auth.uid() and sm.role in ('owner','admin')));
+using (public.is_server_admin(server_id));
 
 drop policy if exists "Members read messages" on public.messages;
 create policy "Members read messages" on public.messages for select to authenticated
-using (exists(select 1 from public.channels c join public.server_members sm on sm.server_id = c.server_id where c.id = channel_id and sm.user_id = auth.uid()));
+using (exists(select 1 from public.channels c where c.id = channel_id and public.is_server_member(c.server_id)));
 drop policy if exists "Members send messages as themselves" on public.messages;
 create policy "Members send messages as themselves" on public.messages for insert to authenticated
-with check (author_id = auth.uid() and exists(select 1 from public.channels c join public.server_members sm on sm.server_id = c.server_id where c.id = channel_id and sm.user_id = auth.uid()));
+with check (author_id = auth.uid() and exists(select 1 from public.channels c where c.id = channel_id and public.is_server_member(c.server_id)));
 drop policy if exists "Authors delete own messages" on public.messages;
 create policy "Authors delete own messages" on public.messages for delete to authenticated using (author_id = auth.uid());
 
