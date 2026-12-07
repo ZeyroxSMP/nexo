@@ -1,32 +1,31 @@
 # NEXO
 
-NEXO is being upgraded from a static preview into a real community chat app.
+NEXO is a community chat app in progress.
 
-## Backend setup (Supabase free tier)
+## Supabase setup
 
-1. Create a project at https://supabase.com/ (the free tier has usage limits).
-2. Open **SQL Editor** in the Supabase dashboard.
-3. Open `supabase/schema.sql` in this repository, copy all of it, paste it into SQL Editor, and run it.
-4. In Supabase, open **Project Settings → API** and copy the **Project URL** and the **publishable/anon key**.
-5. Never put a `service_role` or secret key in browser code, GitHub, or chat. The frontend must use only the public publishable/anon key with the included Row Level Security policies.
+1. Create a Supabase project on the Free plan.
+2. Open **SQL Editor**.
+3. Open `supabase/schema.sql` in this GitHub repository, copy all its contents, paste into SQL Editor, and run it.
+4. Open **Project Settings → API**. Copy the **Project URL** and **publishable key** (or legacy anon key).
+5. Open `config.js` in this repository and replace the two `YOUR_...` placeholders with those values.
+6. Never use a `service_role` or secret key in browser code or share it in chat.
 
-## What the database foundation provides
+## Working after configuration
 
-- User profiles created at sign-up.
-- Server records, membership, and invite codes.
-- Default text and voice channels when a server is created.
-- Server join by invite code.
-- Text messages with access restricted to server members.
-- Friend request and direct-message tables.
-- Realtime publication for server messages and memberships.
-- Row Level Security policies.
+- Email sign-up and sign-in.
+- Create servers with a default general text channel and a Lounge voice-channel placeholder.
+- Join servers using an invite code.
+- Create text channels (server admins/owners).
+- Send and receive shared text messages in real time.
+- Database access is restricted with Row Level Security.
 
-## Current limitations
+## Still to build
 
-The current `index.html` is still the browser-only preview. The Supabase schema is the backend foundation, but the website frontend has not yet been connected to it. Do not expect login, shared messages, or server invites to work until that frontend integration is completed.
+- Friends, friend requests, and direct messages UI.
+- Real voice and video calls (WebRTC signaling and media).
+- File uploads, notifications, moderation, and profile settings.
 
-Voice/video calls require a separate WebRTC signaling and media implementation. They are not enabled by the database schema alone.
+## Hosting and free limits
 
-## Hosting
-
-GitHub Pages can host the static frontend. Supabase can provide authentication, database access, and realtime events on its free tier subject to its current quotas and policies.
+GitHub Pages can host the static website. Supabase's Free plan provides the backend within its published quotas and limits; it is not unlimited.
