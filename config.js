@@ -4,5 +4,5 @@
 // NEVER put a service_role or secret key in this file.
 window.NEXO_CONFIG = {
   url: "YOUR_SUPABASE_PROJECT_URL",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  anonKey: "sb_publishable_xzcF1tv7mtK1EkPTVXUt9w_rfUW3GtE"
 };
