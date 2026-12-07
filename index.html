@@ -13,11 +13,20 @@
 .members{background:var(--side);padding:20px 13px;overflow:auto;border-left:1px solid #30313c}.member-title{font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.1em;margin:6px 8px 13px}.member{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:7px;color:#c9cad5;font-size:12px}.member .avatar{width:29px;height:29px;font-size:11px}.status{width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:auto}.status.idle{background:#e8b75b}.invite{font-size:12px;color:var(--muted);line-height:1.5;padding:0 8px}
 .modal-bg{position:fixed;inset:0;background:#090a10c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-bg.show{display:flex}.modal{width:min(430px,100%);background:#292a37;border:1px solid #454657;border-radius:16px;padding:24px;box-shadow:0 20px 80px #0009}.modal h2{margin:0 0 8px;font-size:21px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.modal input{width:100%;background:#1b1c26;border:1px solid #494a5b;color:white;padding:12px;border-radius:8px;outline:none;margin:10px 0 16px}.modal input:focus{border-color:var(--accent)}.modal-actions{display:flex;justify-content:flex-end;gap:9px}.modal-actions button{padding:10px 15px;border-radius:8px;background:#3b3c4a}.modal-actions .primary{background:var(--accent);font-weight:800}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#30313e;border:1px solid #494a5a;padding:11px 16px;border-radius:10px;color:#eee;font-size:12px;display:none;z-index:8;max-width:90vw;text-align:center}
 @media(max-width:920px){.app{grid-template-columns:66px 220px minmax(0,1fr)}.members{display:none}}@media(max-width:640px){.app{grid-template-columns:56px minmax(0,1fr)}.sidebar{display:none}.rail{padding:10px 5px}.brand,.server{width:42px;height:42px}.messages{padding:17px 13px}.composer-wrap{padding:0 11px 13px}.topbar{padding:0 13px}.topic{display:none}.welcome h1{font-size:20px}.top-actions button{padding:7px}}
+
+.auth-screen{position:fixed;inset:0;background:#11121bf2;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}
+.auth-card{width:min(430px,100%);background:#252633;border:1px solid #444557;border-radius:18px;padding:28px;box-shadow:0 20px 80px #0009}
+.auth-card h1{margin:0 0 8px;font-size:27px}.auth-card p{color:#a5a6b7;line-height:1.5;font-size:13px}
+.auth-card label{display:block;color:#c9cada;font-size:12px;margin:13px 0 6px}
+.auth-card input{width:100%;background:#171821;border:1px solid #48495a;color:white;padding:12px;border-radius:8px;outline:none}
+.auth-card button{background:#8874ff;color:white;padding:11px 15px;border-radius:8px;font-weight:800}
+.auth-row{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}.auth-row .secondary{background:#3a3b49}
+.auth-note{font-size:12px!important;min-height:18px}.profile button{font-size:11px;background:#393a49;border-radius:7px;padding:7px}.section .small-action{font-size:12px;background:#393a49;border-radius:6px;padding:5px 7px}
 </style>
 </head>
 <body>
 <div class="app">
- <aside class="rail" aria-label="NEXO servers"><div class="brand" title="NEXO home">N</div><div class="rail-line"></div><div id="serverList"></div><button class="server add" id="addServer" title="Create server">+</button></aside>
+ <aside class="rail" aria-label="NEXO servers"><div class="brand" title="NEXO home">N</div><div class="rail-line"></div><div id="serverList"></div><button class="server add" id="addServer" title="Create server">+</button><button class="server" id="joinServer" title="Join with invite code">↗</button></aside>
  <aside class="sidebar">
   <div class="workspace"><div>NEXO<small>Your space to connect</small></div><span style="color:var(--muted)">⌄</span></div>
   <div class="side-scroll">
@@ -30,7 +39,7 @@
    <button class="channel voice" data-voice="Gaming room"><span>◖))</span> Gaming room</button>
    <div class="voice-box"><b>◉ Voice rooms</b><p>Choose a voice room to see how the community call area will work.</p></div>
   </div>
-  <div class="profile"><div class="avatar">M</div><div class="profile-info"><b>my_nexo</b><small>● Online</small></div><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button><button class="icon-btn" id="muteBtn" title="Mute notifications">♬</button></div>
+  <div class="profile"><div class="avatar" id="profileAvatar">?</div><div class="profile-info"><b id="profileName">Not signed in</b><small id="profileStatus">Sign in to chat</small></div><button id="signOutBtn" title="Sign out">Exit</button></div>
  </aside>
  <main class="main">
   <header class="topbar"><span class="hash" id="headerIcon">#</span><span class="channel-name" id="currentChannel">general</span><span class="topic" id="topic">Welcome to your community</span><div class="top-actions"><button title="Voice call" data-call="Voice call">☎</button><button title="Video call" data-call="Video call">▣</button><button title="Search messages" id="searchBtn">⌕</button><button title="Notifications" id="notifyBtn">♧</button></div></header>
@@ -39,29 +48,155 @@
  </main>
  <aside class="members"><div class="member-title">ONLINE — 3</div><div class="member"><div class="avatar">M</div>my_nexo<span class="status"></span></div><div class="member"><div class="avatar" style="background:linear-gradient(135deg,#e3a86f,#bd6b92)">A</div>Alex<span class="status"></span></div><div class="member"><div class="avatar" style="background:linear-gradient(135deg,#4fbdac,#3972a8)">J</div>Jordan<span class="status idle"></span></div><div class="member-title" style="margin-top:25px">INVITE YOUR FRIENDS</div><p class="invite">Your community is better with friends. Invite people to join the conversation.</p></aside>
 </div>
-<div class="modal-bg" id="modal"><div class="modal"><h2 id="modalTitle">Create a server</h2><p id="modalText">Give your new community a name.</p><input id="modalInput" maxlength="32" placeholder="My new server"><div class="modal-actions"><button id="cancelModal">Cancel</button><button class="primary" id="confirmModal">Create</button></div></div></div><div class="toast" id="toast" role="status"></div>
-<script>
-const $=s=>document.querySelector(s), messages=$('#messages'), input=$('#messageInput'), modal=$('#modal'), modalInput=$('#modalInput');
-let mode='server', activeChannel='general', channels=['general','introductions','gaming','media'], muted=false;
-const storeKey='nexo-preview-v2';
-let saved={};try{saved=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){saved={}}
-function persist(){try{localStorage.setItem(storeKey,JSON.stringify(saved))}catch(e){toast('Browser storage is full.')}} 
-function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2600)}
-function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function drawChannels(){const list=$('#channelList');list.innerHTML='';channels.forEach(n=>{const b=document.createElement('button');b.className='channel'+(n===activeChannel?' active':'');b.innerHTML='<span class="hash">#</span>';b.append(document.createTextNode(' '+n));b.onclick=()=>switchChannel(n);list.append(b)})}
-function drawServers(){const list=$('#serverList');list.innerHTML='';(saved.servers||['D','G','S']).forEach(n=>{const b=document.createElement('button');b.className='server';b.textContent=n.slice(0,1).toUpperCase();b.title=n;b.onclick=()=>toast(n+' server preview selected.');list.append(b)})}
-function switchChannel(n){activeChannel=n;$('#currentChannel').textContent=n;$('#headerIcon').textContent='#';$('#topic').textContent='Chat in #'+n;input.placeholder='Message #'+n;drawChannels();renderMessages()}
-function renderMessages(){messages.innerHTML='<div class="welcome"><div class="welcome-mark">N</div><h1># '+escapeText(activeChannel)+'</h1><p>This is the beginning of the #'+escapeText(activeChannel)+' channel.</p></div><div class="date">TODAY</div>';const items=saved[activeChannel]||[];if(!items.length){const e=document.createElement('div');e.className='empty';e.textContent='No messages yet. Be the first to say hello!';messages.append(e)}items.forEach(m=>{const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='avatar';av.textContent='M';const body=document.createElement('div');body.className='msg-content';const head=document.createElement('div');head.className='msg-head';const name=document.createElement('b');name.textContent='my_nexo';const time=document.createElement('time');time.textContent=m.time;head.append(name,time);const p=document.createElement('p');p.textContent=m.text;body.append(head,p);row.append(av,body);messages.append(row)});messages.scrollTop=messages.scrollHeight}
-function addMessage(){const value=input.value.trim();if(!value)return;(saved[activeChannel]??=[]).push({text:value,time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})});persist();input.value='';renderMessages()}
-$('#sendMessage').onclick=addMessage;input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addMessage()}}); 
-function openModal(m){mode=m;$('#modalTitle').textContent=m==='server'?'Create a server':m==='channel'?'Create a channel':m==='friend'?'Add a friend':m==='search'?'Search messages':m==='settings'?'NEXO settings':'New item';$('#modalText').textContent=m==='server'?'Give your new community a name.':m==='channel'?'Choose a name for your text channel.':m==='friend'?'Enter a friend username (demo only).':m==='search'?'Search your messages in this browser.':'This preview saves messages on this device only.';modalInput.placeholder=m==='server'?'My new server':m==='channel'?'new-channel':m==='friend'?'username':m==='search'?'Search text':'Your name';modalInput.value='';modal.classList.add('show');modalInput.focus()}
-function closeModal(){modal.classList.remove('show')}
-$('#addServer').onclick=()=>openModal('server');$('#addChannel').onclick=()=>openModal('channel');$('#addFriend').onclick=()=>openModal('friend');$('#settingsBtn').onclick=()=>openModal('settings');$('#searchBtn').onclick=()=>openModal('search');$('#cancelModal').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});modalInput.addEventListener('keydown',e=>{if(e.key==='Enter')$('#confirmModal').click()});
-$('#confirmModal').onclick=()=>{const value=modalInput.value.trim();if(mode==='settings'){closeModal();toast('Settings preview: account and profile settings will be added with sign-in.');return}if(!value)return;if(mode==='server'){(saved.servers??=['D','G','S']).push(value);persist();drawServers();toast('Server added to this browser preview.')}else if(mode==='channel'){const name=value.toLowerCase().replace(/[^a-z0-9- ]/g,'').trim().replace(/\s+/g,'-');if(!name)return;if(channels.includes(name)){toast('That channel already exists.');return}channels.push(name);switchChannel(name);toast('Channel created in this preview.')}else if(mode==='friend'){toast('Friend requests need user accounts and a backend.')}else if(mode==='search'){const q=value.toLowerCase();const found=Object.entries(saved).flatMap(([ch,arr])=>Array.isArray(arr)?arr.filter(m=>m.text.toLowerCase().includes(q)).map(m=>({ch,text:m.text})):[]);toast(found.length?found.length+' matching message(s) found.':'No matching messages found.')}closeModal()};
-document.querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>toast(b.dataset.call+' is a preview. Live calls need a signaling service and user accounts.'));
-document.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>toast('Voice room: '+b.dataset.voice+'. Live audio is not connected yet.'));
-$('#emojiBtn').onclick=()=>{input.value+='😊';input.focus()};$('#attachBtn').onclick=()=>toast('File sharing will be added after backend setup.');$('#notifyBtn').onclick=()=>toast('You are all caught up.');$('#muteBtn').onclick=()=>{muted=!muted;toast(muted?'Notifications muted in this preview.':'Notifications unmuted.')};
-document.querySelector('[data-view="general"]').onclick=()=>{switchChannel('general')};
-drawChannels();drawServers();renderMessages();
+<div class="auth-screen" id="authScreen"><div class="auth-card"><div class="welcome-mark">N</div><h1>Welcome to NEXO</h1><p>Sign in or create an account to use real servers and shared chat.</p><label for="authUsername">Username (for new accounts)</label><input id="authUsername" autocomplete="username" placeholder="your_username" maxlength="24"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"><div class="auth-row"><button id="signInBtn">Sign in</button><button class="secondary" id="signUpBtn">Create account</button></div><p class="auth-note" id="authNote">Supabase setup is required before sign-in can work.</p></div></div><div class="modal-bg" id="modal"><div class="modal"><h2 id="modalTitle">Create a server</h2><p id="modalText">Give your new community a name.</p><input id="modalInput" maxlength="32" placeholder="My new server"><div class="modal-actions"><button id="cancelModal">Cancel</button><button class="primary" id="confirmModal">Create</button></div></div></div><div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
+const { createClient } = supabase;
+const cfg = window.NEXO_CONFIG || {};
+const ready = Boolean(cfg.url && cfg.anonKey && !cfg.url.includes("YOUR_") && !cfg.anonKey.includes("YOUR_"));
+const db = ready ? createClient(cfg.url, cfg.anonKey) : null;
+const $ = (s) => document.querySelector(s);
+let user = null, profile = null, activeServer = null, activeChannel = null, channelRows = [], messageSub = null;
+const messagesEl = $("#messages"), input = $("#messageInput"), modal = $("#modal"), modalInput = $("#modalInput");
+let modalMode = "server";
+function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.style.display="none",3200)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setAuthNote(t){$("#authNote").textContent=t}
+function showAuth(){ $("#authScreen").style.display="flex"; }
+function hideAuth(){ $("#authScreen").style.display="none"; }
+function showModal(title,desc,placeholder,mode){modalMode=mode;$("#modalTitle").textContent=title;$("#modalText").textContent=desc;modalInput.placeholder=placeholder;modalInput.value="";modal.classList.add("show");modalInput.focus()}
+function closeModal(){modal.classList.remove("show")}
+function displayMessage(m){
+ const row=document.createElement("div");row.className="message";
+ const av=document.createElement("div");av.className="avatar";av.textContent=(m.profiles?.display_name||m.profiles?.username||"U").slice(0,1).toUpperCase();
+ const body=document.createElement("div");body.className="msg-content";
+ const head=document.createElement("div");head.className="msg-head";
+ const name=document.createElement("b");name.textContent=m.profiles?.display_name||m.profiles?.username||"NEXO user";
+ const time=document.createElement("time");time.textContent=new Date(m.created_at).toLocaleString();
+ head.append(name,time);
+ const p=document.createElement("p");p.textContent=m.content;
+ body.append(head,p);row.append(av,body);messagesEl.append(row);
+}
+function clearMessages(title){
+ messagesEl.innerHTML='<div class="welcome"><div class="welcome-mark">N</div><h1>'+esc(title)+'</h1><p>Messages are shared with members of this channel.</p></div><div class="date">MESSAGES</div>';
+}
+async function loadMessages(){
+ if(!activeChannel||!db)return;
+ clearMessages("# "+activeChannel.name);
+ const {data,error}=await db.from("messages").select("id,content,created_at,author_id,profiles(username,display_name)").eq("channel_id",activeChannel.id).order("created_at",{ascending:true}).limit(100);
+ if(error){toast(error.message);return}
+ if(!data?.length){const e=document.createElement("div");e.className="empty";e.textContent="No messages yet. Start the conversation!";messagesEl.append(e)}
+ (data||[]).forEach(displayMessage);messagesEl.scrollTop=messagesEl.scrollHeight;
+ if(messageSub)await db.removeChannel(messageSub);
+ messageSub=db.channel("nexo-messages-"+activeChannel.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"channel_id=eq."+activeChannel.id},async payload=>{
+   const {data:row}=await db.from("messages").select("id,content,created_at,author_id,profiles(username,display_name)").eq("id",payload.new.id).single();
+   if(row && !messagesEl.querySelector('[data-message="'+row.id+'"]')) displayMessage(row);
+   messagesEl.scrollTop=messagesEl.scrollHeight;
+ }).subscribe();
+}
+async function loadChannels(){
+ if(!activeServer)return;
+ const {data,error}=await db.from("channels").select("id,name,kind").eq("server_id",activeServer.id).order("created_at");
+ if(error){toast(error.message);return}
+ channelRows=data||[];
+ const list=$("#channelList");list.innerHTML="";
+ channelRows.filter(c=>c.kind==="text").forEach(c=>{
+   const b=document.createElement("button");b.className="channel"+(activeChannel?.id===c.id?" active":"");b.innerHTML='<span class="hash">#</span> '+esc(c.name);b.onclick=()=>selectChannel(c);list.append(b);
+ });
+ const voice=document.querySelectorAll("[data-voice]");
+ voice.forEach((b,i)=>{const c=channelRows.filter(x=>x.kind==="voice")[i];b.style.display=c?"flex":"none";if(c){b.dataset.channelId=c.id;b.innerHTML="<span>◖))</span> "+esc(c.name)}});
+ const first=channelRows.find(c=>c.kind==="text");
+ if(first) await selectChannel(first);
+ else {activeChannel=null;clearMessages("No text channels");}
+}
+async function selectChannel(c){
+ activeChannel=c;$("#currentChannel").textContent=c.name;$("#headerIcon").textContent=c.kind==="voice"?"◖))":"#";$("#topic").textContent=activeServer.name+" · "+c.kind;input.placeholder="Message #"+c.name;
+ [...$("#channelList").children].forEach(b=>b.classList.toggle("active",b.textContent.trim()===c.name));
+ await loadMessages();
+}
+async function loadServers(){
+ const {data,error}=await db.from("server_members").select("server_id,servers(id,name,invite_code)").eq("user_id",user.id);
+ if(error){toast(error.message);return}
+ const list=$("#serverList");list.innerHTML="";
+ (data||[]).filter(x=>x.servers).forEach(row=>{
+   const s=row.servers;const b=document.createElement("button");b.className="server"+(activeServer?.id===s.id?" active":"");b.textContent=s.name.slice(0,1).toUpperCase();b.title=s.name;b.onclick=()=>selectServer(s);list.append(b);
+ });
+ if(!activeServer && data?.length) await selectServer(data[0].servers);
+ else if(activeServer && !(data||[]).some(x=>x.server_id===activeServer.id)){activeServer=null;activeChannel=null;clearMessages("Choose a server");}
+}
+async function selectServer(s){activeServer=s;$("#workspaceName").textContent=s.name;drawServerButtons();await loadChannels()}
+function drawServerButtons(){const list=$("#serverList");[...list.children].forEach((b,i)=>b.classList.toggle("active",b.title===activeServer?.name))}
+async function loadProfile(){
+ const {data,error}=await db.from("profiles").select("*").eq("id",user.id).single();
+ if(error){toast("Profile loading: "+error.message);return}
+ profile=data;$("#profileName").textContent=data.display_name||data.username;$("#profileAvatar").textContent=(data.display_name||data.username||"U").slice(0,1).toUpperCase();$("#profileStatus").textContent="● Online";
+}
+async function afterLogin(){
+ const {data}=await db.auth.getSession();user=data.session?.user||null;
+ if(!user){showAuth();return}
+ hideAuth();await loadProfile();await loadServers();
+}
+async function signIn(){
+ if(!db){setAuthNote("First create your Supabase project and add its Project URL and publishable key to config.js.");return}
+ const email=$("#authEmail").value.trim(),password=$("#authPassword").value;
+ if(!email||!password){setAuthNote("Enter your email and password.");return}
+ setAuthNote("Signing in...");
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){setAuthNote(error.message);return}
+ await afterLogin();
+}
+async function signUp(){
+ if(!db){setAuthNote("First create your Supabase project and add its Project URL and publishable key to config.js.");return}
+ const email=$("#authEmail").value.trim(),password=$("#authPassword").value,username=$("#authUsername").value.trim().toLowerCase();
+ if(!email||password.length<8||!/^[a-z0-9_]{2,24}$/.test(username)){setAuthNote("Use a valid email, password with 8+ characters, and username (2–24 letters/numbers/_).");return}
+ setAuthNote("Creating your account...");
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name:username}}});
+ if(error){setAuthNote(error.message);return}
+ if(!data.session){setAuthNote("Account created! Check your email to confirm, then sign in.");return}
+ await afterLogin();
+}
+async function sendMessage(){
+ const content=input.value.trim();if(!content||!activeChannel||!user)return;
+ input.value="";
+ const {error}=await db.from("messages").insert({channel_id:activeChannel.id,author_id:user.id,content});
+ if(error){toast(error.message);input.value=content}
+}
+async function createServer(name){
+ const {data,error}=await db.rpc("create_server",{p_name:name});
+ if(error){toast(error.message);return}
+ const {data:server}=await db.from("servers").select("id,name,invite_code").eq("id",data).single();
+ if(server){activeServer=server;await loadServers();await selectServer(server);toast("Server created. Invite code: "+server.invite_code)}
+}
+async function joinServer(code){
+ const {data,error}=await db.rpc("join_server",{p_invite_code:code});
+ if(error){toast(error.message);return}
+ await loadServers();const {data:server}=await db.from("servers").select("id,name,invite_code").eq("id",data).single();if(server)await selectServer(server);toast("Joined "+(server?.name||"server")+"!");
+}
+async function createChannel(name){
+ const safe=name.toLowerCase().replace(/[^a-z0-9- ]/g,"").trim().replace(/\s+/g,"-");
+ const {error}=await db.from("channels").insert({server_id:activeServer.id,name:safe,kind:"text",created_by:user.id});
+ if(error){toast(error.message);return}
+ await loadChannels();toast("Channel created.");
+}
+$("#signInBtn").onclick=signIn;$("#signUpBtn").onclick=signUp;
+$("#signOutBtn").onclick=async()=>{if(db){await db.auth.signOut();user=null;activeServer=null;activeChannel=null;showAuth();}};
+$("#sendMessage").onclick=sendMessage;input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+$("#addServer").onclick=()=>showModal("Create a server","Choose a name for your new community.","Server name","server");
+$("#joinServer").onclick=()=>showModal("Join a server","Paste the invite code shared by a server member.","Invite code","join");
+$("#addChannel").onclick=()=>{if(!activeServer){toast("Choose a server first.");return}showModal("Create a channel","Create a text channel in this server.","channel-name","channel")};
+$("#addFriend").onclick=()=>toast("Friend requests and direct messages are the next feature to connect.");
+$("#cancelModal").onclick=closeModal;modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+$("#confirmModal").onclick=async()=>{const v=modalInput.value.trim();if(!v)return;closeModal();if(!db||!user){toast("Sign in first.");return}if(modalMode==="server")await createServer(v);if(modalMode==="join")await joinServer(v);if(modalMode==="channel")await createChannel(v)};
+$("#emojiBtn").onclick=()=>{input.value+="😊";input.focus()};
+$("#searchBtn").onclick=()=>toast("Message search is not connected yet.");
+$("#notifyBtn").onclick=()=>toast("You are all caught up.");
+document.querySelectorAll("[data-call]").forEach(b=>b.onclick=()=>toast("Voice/video calling is not implemented yet."));
+document.querySelectorAll("[data-voice]").forEach(b=>b.onclick=()=>toast("Voice channels are listed, but live audio is not implemented yet."));
+$("#attachBtn").onclick=()=>toast("File uploads are not implemented yet.");
+$("#muteBtn")?.addEventListener("click",()=>toast("Notification settings will be added later."));
+if(!ready){setAuthNote("Create your Supabase project, then add its Project URL and publishable key to config.js.")}
+else{
+ db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(!user)showAuth();});
+ afterLogin();
+}
 </script>
 </body></html>
