@@ -39,7 +39,7 @@ create table if not exists public.channels (
 create table if not exists public.messages (
   id uuid primary key default gen_random_uuid(),
   channel_id uuid not null references public.channels(id) on delete cascade,
-  author_id uuid not null references auth.users(id) on delete cascade,
+  author_id uuid not null references public.profiles(id) on delete cascade,
   content text not null check (char_length(content) between 1 and 4000),
   created_at timestamptz not null default now()
 );
@@ -58,7 +58,7 @@ create table if not exists public.friendships (
 create table if not exists public.dm_messages (
   id uuid primary key default gen_random_uuid(),
   friendship_id uuid not null references public.friendships(id) on delete cascade,
-  author_id uuid not null references auth.users(id) on delete cascade,
+  author_id uuid not null references public.profiles(id) on delete cascade,
   content text not null check (char_length(content) between 1 and 4000),
   created_at timestamptz not null default now()
 );
@@ -216,3 +216,8 @@ revoke all on function public.create_server(text) from public, anon;
 grant execute on function public.create_server(text) to authenticated;
 revoke all on function public.join_server(text) from public, anon;
 grant execute on function public.join_server(text) to authenticated;
+
+revoke all on function public.is_server_member(uuid, uuid) from public, anon;
+grant execute on function public.is_server_member(uuid, uuid) to authenticated;
+revoke all on function public.is_server_admin(uuid, uuid) from public, anon;
+grant execute on function public.is_server_admin(uuid, uuid) to authenticated;
