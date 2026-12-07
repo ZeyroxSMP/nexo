@@ -100,7 +100,7 @@ create policy "Users update own profile" on public.profiles for update to authen
 -- Security-definer helpers avoid recursive membership RLS checks.
 create or replace function public.is_server_member(p_server_id uuid, p_user_id uuid default auth.uid())
 returns boolean language sql stable security definer set search_path = public
-as $ select exists(select 1 from public.server_members where server_id = p_server_id and user_id = p_user_id); $;
+as $func$ select exists(select 1 from public.server_members where server_id = p_server_id and user_id = p_user_id); $func$;
 
 create or replace function public.is_server_admin(p_server_id uuid, p_user_id uuid default auth.uid())
 returns boolean language sql stable security definer set search_path = public
@@ -109,7 +109,7 @@ as $ select exists(select 1 from public.server_members where server_id = p_serve
 -- Create a server and its default channels atomically.
 create or replace function public.create_server(p_name text)
 returns uuid language plpgsql security definer set search_path = public
-as $
+as $func$
 declare new_server_id uuid;
 begin
   if auth.uid() is null then raise exception 'Sign in required'; end if;
@@ -121,12 +121,12 @@ begin
     (new_server_id,'Lounge','voice',auth.uid());
   return new_server_id;
 end;
-$;
+$func$;
 
 -- Join a server using its invite code.
 create or replace function public.join_server(p_invite_code text)
 returns uuid language plpgsql security definer set search_path = public
-as $
+as $func$
 declare target_id uuid;
 begin
   if auth.uid() is null then raise exception 'Sign in required'; end if;
@@ -136,7 +136,7 @@ begin
   on conflict (server_id,user_id) do nothing;
   return target_id;
 end;
-$;
+$func$;
 
 -- Server visibility and membership.
 drop policy if exists "Members can view their servers" on public.servers;
