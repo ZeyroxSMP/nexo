@@ -25,6 +25,67 @@
 .auth-card .auth-password-wrap .auth-toggle{background:#3a3b49;padding:12px 14px;white-space:nowrap}
 .auth-row{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}.auth-row .secondary{background:#3a3b49}
 .auth-note{font-size:12px!important;min-height:18px}.profile button{font-size:11px;background:#393a49;border-radius:7px;padding:7px}.profile-edit{background:#393a49!important;color:#eee!important}.profile-modal{width:min(460px,100%)}.profile-modal label{display:block;color:#c9cada;font-size:12px;margin:13px 0 6px}.profile-modal input{width:100%;background:#1b1c26;border:1px solid #494a5b;color:white;padding:12px;border-radius:8px;outline:none}.profile-modal input:focus{border-color:var(--accent)}.section .small-action{font-size:12px;background:#393a49;border-radius:6px;padding:5px 7px}
+
+/* Discord-inspired visual refresh: styling only; app behavior and Supabase logic stay unchanged. */
+:root{--bg:#313338;--rail:#1e1f22;--side:#2b2d31;--main:#313338;--panel:#383a40;--panel2:#404249;--line:#3f4147;--text:#f2f3f5;--muted:#949ba4;--accent:#5865f2;--accent2:#4752c4;--green:#23a559;--danger:#f23f43}
+body{background:var(--main);font-family:gg sans,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{grid-template-columns:72px 240px minmax(0,1fr) 240px}
+.rail{background:#1e1f22;gap:8px;padding:12px 10px}
+.brand,.server{width:48px;height:48px;border-radius:50%;background:#313338;color:#dbdee1;transition:border-radius .16s,background .16s}
+.brand{border-radius:16px;background:#5865f2;color:#fff;box-shadow:none}
+.server:hover,.server.active{border-radius:16px;background:#5865f2;color:#fff}
+.server.active:before{height:36px;background:#fff}
+.server.add{color:#23a559}
+.rail-line{background:#35363c}
+.sidebar,.members{background:#2b2d31}
+.workspace{height:48px;padding:0 16px;border-bottom:1px solid #1f2023;font-size:15px}
+.side-scroll{padding:14px 8px}
+.section{padding:0 8px;color:#949ba4;font-size:11px;letter-spacing:.08em}
+.channel,.nav-item{height:34px;border-radius:5px;color:#b5bac1;gap:8px}
+.channel:hover,.nav-item:hover{background:#35373c;color:#dbdee1}
+.channel.active,.nav-item.active{background:#404249;color:#fff}
+.hash{color:#80848e}
+.voice-box{background:#232428;border-radius:8px}
+.profile{height:54px;background:#232428;padding:8px}
+.profile .avatar,.message .avatar,.member .avatar{border-radius:50%}
+.profile button{background:transparent}
+.profile button:hover{background:#35373c}
+.main{background:#313338}
+.topbar{height:48px;border-bottom:1px solid #26272b;padding:0 16px}
+.topbar .channel-name{font-size:15px}
+.top-actions button{color:#b5bac1}
+.top-actions button:hover{background:#404249;color:#fff}
+.messages{padding:20px max(20px,4vw) 20px}
+.welcome{border-bottom:1px solid #3f4147}
+.welcome-mark{border-radius:16px;background:#5865f2;box-shadow:none}
+.welcome h1{font-size:22px}
+.message{gap:16px;margin:18px 0}
+.message .avatar{width:40px;height:40px}
+.msg-head b{font-size:14px}
+.msg-content p{font-size:14px;color:#dbdee1;line-height:1.5}
+.composer-wrap{padding:0 22px 24px}
+.composer{background:#383a40;border-radius:8px;min-height:44px}
+.composer input{font-size:14px}
+.composer button{color:#b5bac1}
+.send{background:#5865f2!important;border-radius:6px}
+.send:hover{background:#4752c4!important}
+.members{border-left:0;padding:18px 12px}
+.member-title{color:#949ba4;font-size:11px}
+.member{border-radius:5px;color:#dbdee1}
+.member:hover{background:#35373c}
+.modal{background:#313338;border:0;border-radius:8px}
+.modal input{background:#1e1f22;border:0;border-radius:4px}
+.modal-actions button{border-radius:4px}
+.modal-actions .primary{background:#5865f2}
+.auth-screen{background:#313338}
+.auth-card{background:#2b2d31;border:0;border-radius:8px;box-shadow:0 8px 24px #0004}
+.auth-card input{background:#1e1f22;border:0;border-radius:4px}
+.auth-card button{background:#5865f2;border-radius:4px}
+.auth-card .auth-row .secondary,.auth-card .auth-password-wrap .auth-toggle{background:#404249}
+.toast{background:#232428;border:1px solid #3f4147}
+@media(max-width:920px){.app{grid-template-columns:66px 220px minmax(0,1fr)}}
+@media(max-width:640px){.app{grid-template-columns:56px minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
