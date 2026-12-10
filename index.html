@@ -20,6 +20,9 @@
 .auth-card label{display:block;color:#c9cada;font-size:12px;margin:13px 0 6px}
 .auth-card input{width:100%;background:#171821;border:1px solid #48495a;color:white;padding:12px;border-radius:8px;outline:none}
 .auth-card button{background:#8874ff;color:white;padding:11px 15px;border-radius:8px;font-weight:800}
+.auth-password-wrap{display:flex;gap:8px;align-items:center}
+.auth-card .auth-password-wrap input{flex:1;min-width:0}
+.auth-card .auth-password-wrap .auth-toggle{background:#3a3b49;padding:12px 14px;white-space:nowrap}
 .auth-row{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}.auth-row .secondary{background:#3a3b49}
 .auth-note{font-size:12px!important;min-height:18px}.profile button{font-size:11px;background:#393a49;border-radius:7px;padding:7px}.section .small-action{font-size:12px;background:#393a49;border-radius:6px;padding:5px 7px}
 </style>
@@ -48,7 +51,7 @@
  </main>
  <aside class="members"><div class="member-title">ONLINE — 3</div><div class="member"><div class="avatar">M</div>my_nexo<span class="status"></span></div><div class="member"><div class="avatar" style="background:linear-gradient(135deg,#e3a86f,#bd6b92)">A</div>Alex<span class="status"></span></div><div class="member"><div class="avatar" style="background:linear-gradient(135deg,#4fbdac,#3972a8)">J</div>Jordan<span class="status idle"></span></div><div class="member-title" style="margin-top:25px">INVITE YOUR FRIENDS</div><p class="invite">Your community is better with friends. Invite people to join the conversation.</p></aside>
 </div>
-<div class="auth-screen" id="authScreen"><div class="auth-card"><div class="welcome-mark">N</div><h1>Welcome to NEXO</h1><p>Sign in or create an account to use real servers and shared chat.</p><label for="authUsername">Username (for new accounts)</label><input id="authUsername" autocomplete="username" placeholder="your_username" maxlength="24"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"><div class="auth-row"><button id="signInBtn">Sign in</button><button class="secondary" id="signUpBtn">Create account</button></div><p class="auth-note" id="authNote">Supabase setup is required before sign-in can work.</p></div></div><div class="modal-bg" id="modal"><div class="modal"><h2 id="modalTitle">Create a server</h2><p id="modalText">Give your new community a name.</p><input id="modalInput" maxlength="32" placeholder="My new server"><div class="modal-actions"><button id="cancelModal">Cancel</button><button class="primary" id="confirmModal">Create</button></div></div></div><div class="toast" id="toast" role="status"></div>
+<div class="auth-screen" id="authScreen"><div class="auth-card"><div class="welcome-mark">N</div><h1>Welcome to NEXO</h1><p>Sign in or create an account to use real servers and shared chat.</p><label for="authUsername">Username (for new accounts)</label><input id="authUsername" autocomplete="username" placeholder="your_username" maxlength="24"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"><label for="authPassword">Password</label><div class="auth-password-wrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button class="auth-toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false">Show</button></div><div class="auth-row"><button id="signInBtn">Sign in</button><button class="secondary" id="signUpBtn">Create account</button></div><p class="auth-note" id="authNote">Supabase setup is required before sign-in can work.</p></div></div><div class="modal-bg" id="modal"><div class="modal"><h2 id="modalTitle">Create a server</h2><p id="modalText">Give your new community a name.</p><input id="modalInput" maxlength="32" placeholder="My new server"><div class="modal-actions"><button id="cancelModal">Cancel</button><button class="primary" id="confirmModal">Create</button></div></div></div><div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
 const { createClient } = supabase;
 const cfg = window.NEXO_CONFIG || {};
@@ -178,6 +181,7 @@ async function createChannel(name){
  await loadChannels();toast("Channel created.");
 }
 $("#signInBtn").onclick=signIn;$("#signUpBtn").onclick=signUp;
+$("#togglePassword").onclick=()=>{const field=$("#authPassword"),button=$("#togglePassword");const show=field.type==="password";field.type=show?"text":"password";button.textContent=show?"Hide":"Show";button.setAttribute("aria-label",show?"Hide password":"Show password");button.setAttribute("aria-pressed",String(show));};
 $("#signOutBtn").onclick=async()=>{if(db){await db.auth.signOut();user=null;activeServer=null;activeChannel=null;showAuth();}};
 $("#sendMessage").onclick=sendMessage;input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
 $("#addServer").onclick=()=>showModal("Create a server","Choose a name for your new community.","Server name","server");
