@@ -3,6 +3,6 @@
 // from Supabase Dashboard -> Project Settings -> API.
 // NEVER put a service_role or secret key in this file.
 window.NEXO_CONFIG = {
-  url: "YOUR_SUPABASE_PROJECT_URL",
+  url: "https://abpaszxznbrozvsbrujd.supabase.co",
   anonKey: "sb_publishable_xzcF1tv7mtK1EkPTVXUt9w_rfUW3GtE"
 };
