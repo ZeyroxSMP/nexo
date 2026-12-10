@@ -133,7 +133,10 @@ async function loadProfile(){
  if(error){toast("Profile loading: "+error.message);return}
  profile=data;renderProfile();
 }
-function renderProfile(){const label=profile?.display_name||profile?.username||"User";$("#profileName").textContent=label;$("#profileAvatar").textContent=label.slice(0,1).toUpperCase();$("#profileStatus").textContent="● Online"}\nfunction openProfileEditor(){if(!profile)return;$("#editDisplayName").value=profile.display_name||"";$("#editUsername").value=profile.username||"";$("#profileModal").classList.add("show")}\nasync function saveProfileEditor(){const display_name=$("#editDisplayName").value.trim();const username=$("#editUsername").value.trim().toLowerCase();if(!/^[a-z0-9_]{2,24}$/.test(username)){toast("Username must be 2–24 letters, numbers, or underscores.");return}if(!display_name||display_name.length>32){toast("Enter a display name (1–32 characters).");return}const {data,error}=await db.from("profiles").update({display_name,username}).eq("id",user.id).select("id,username,display_name").single();if(error){toast(error.message);return}profile={...profile,...data};renderProfile();$("#profileModal").classList.remove("show");toast("Profile updated.")}\nasync function afterLogin(){
+function renderProfile(){const label=profile?.display_name||profile?.username||"User";$("#profileName").textContent=label;$("#profileAvatar").textContent=label.slice(0,1).toUpperCase();$("#profileStatus").textContent="● Online"}
+function openProfileEditor(){if(!profile)return;$("#editDisplayName").value=profile.display_name||"";$("#editUsername").value=profile.username||"";$("#profileModal").classList.add("show")}
+async function saveProfileEditor(){const display_name=$("#editDisplayName").value.trim();const username=$("#editUsername").value.trim().toLowerCase();if(!/^[a-z0-9_]{2,24}$/.test(username)){toast("Username must be 2–24 letters, numbers, or underscores.");return}if(!display_name||display_name.length>32){toast("Enter a display name (1–32 characters).");return}const {data,error}=await db.from("profiles").update({display_name,username}).eq("id",user.id).select("id,username,display_name").single();if(error){toast(error.message);return}profile={...profile,...data};renderProfile();$("#profileModal").classList.remove("show");toast("Profile updated.")}
+async function afterLogin(){
  const {data}=await db.auth.getSession();user=data.session?.user||null;
  if(!user){showAuth();return}
  hideAuth();await loadProfile();await loadServers();
@@ -147,7 +150,8 @@ async function signIn(){
  if(error){setAuthNote(error.message);return}
  await afterLogin();
 }
-async function resendConfirmation(){if(!db){setAuthNote("Supabase is not connected.");return}const email=$("#authEmail").value.trim();if(!email){setAuthNote("Enter your email first, then press Resend confirmation email.");$("#authEmail").focus();return}setAuthNote("Sending confirmation email...");const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(error){setAuthNote(error.message);return}setAuthNote("If this account is waiting for confirmation, a new email has been sent. Check your inbox and spam folder.");}\nasync function sendPasswordReset(){
+async function resendConfirmation(){if(!db){setAuthNote("Supabase is not connected.");return}const email=$("#authEmail").value.trim();if(!email){setAuthNote("Enter your email first, then press Resend confirmation email.");$("#authEmail").focus();return}setAuthNote("Sending confirmation email...");const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(error){setAuthNote(error.message);return}setAuthNote("If this account is waiting for confirmation, a new email has been sent. Check your inbox and spam folder.");}
+async function sendPasswordReset(){
  if(!db){setAuthNote("Supabase is not connected.");return}
  const email=$("#authEmail").value.trim();
  if(!email){setAuthNote("Enter your email first, then press Forgot password?");$("#authEmail").focus();return}
@@ -207,7 +211,8 @@ async function createChannel(name){
  if(error){toast(error.message);return}
  await loadChannels();toast("Channel created.");
 }
-$("#editProfileBtn").onclick=openProfileEditor;$("#cancelProfileEdit").onclick=()=>$("#profileModal").classList.remove("show");$("#saveProfileEdit").onclick=saveProfileEditor;$("#profileModal").addEventListener("click",e=>{if(e.target===$("#profileModal"))$("#profileModal").classList.remove("show")});\n$("#signInBtn").onclick=signIn;$("#signUpBtn").onclick=signUp;$("#forgotPasswordBtn").onclick=sendPasswordReset;$("#resendConfirmBtn").onclick=resendConfirmation;$("#saveNewPasswordBtn").onclick=saveNewPassword;
+$("#editProfileBtn").onclick=openProfileEditor;$("#cancelProfileEdit").onclick=()=>$("#profileModal").classList.remove("show");$("#saveProfileEdit").onclick=saveProfileEditor;$("#profileModal").addEventListener("click",e=>{if(e.target===$("#profileModal"))$("#profileModal").classList.remove("show")});
+$("#signInBtn").onclick=signIn;$("#signUpBtn").onclick=signUp;$("#forgotPasswordBtn").onclick=sendPasswordReset;$("#resendConfirmBtn").onclick=resendConfirmation;$("#saveNewPasswordBtn").onclick=saveNewPassword;
 $("#togglePassword").onclick=()=>{const field=$("#authPassword"),button=$("#togglePassword");const show=field.type==="password";field.type=show?"text":"password";button.textContent=show?"Hide":"Show";button.setAttribute("aria-label",show?"Hide password":"Show password");button.setAttribute("aria-pressed",String(show));};
 $("#signOutBtn").onclick=async()=>{if(db){await db.auth.signOut();user=null;activeServer=null;activeChannel=null;showAuth();}};
 $("#sendMessage").onclick=sendMessage;input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
