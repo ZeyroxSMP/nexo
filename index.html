@@ -157,9 +157,9 @@ async function sendPasswordReset(){
  setAuthNote("If this email has an account, Supabase will send a password reset link. Check your inbox and spam folder.");
 }
 function showRecoveryMode(){
- $("#authUsername").parentElement.style.display="none";
- $("#authEmail").parentElement.style.display="none";
- $("#authPassword").parentElement.parentElement.style.display="none";
+ $("#authUsername").style.display="none";document.querySelector('label[for="authUsername"]').style.display="none";
+ $("#authEmail").style.display="none";document.querySelector('label[for="authEmail"]').style.display="none";
+ $("#authPassword").parentElement.style.display="none";document.querySelector('label[for="authPassword"]').style.display="none";
  document.querySelectorAll(".auth-row").forEach(row=>row.style.display="none");
  $("#recoveryPanel").style.display="block";
  setAuthNote("Choose a new password for your NEXO account.");
