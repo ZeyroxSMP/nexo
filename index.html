@@ -1,299 +1,117 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171821"><meta name="description" content="NEXO — your space to connect.">
-<title>NEXO — Your space to connect</title>
-<style>
-:root{color-scheme:dark;--bg:#171821;--rail:#111219;--side:#20212b;--main:#252631;--panel:#2e2f3d;--panel2:#373847;--line:#393a49;--text:#f4f3fb;--muted:#9b9caf;--accent:#8874ff;--accent2:#6e59e9;--green:#45d49a;--danger:#ff737d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;height:100dvh;overflow:hidden}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{height:100dvh;display:grid;grid-template-columns:70px 245px minmax(0,1fr) 220px}
-.rail{background:var(--rail);display:flex;align-items:center;flex-direction:column;gap:10px;padding:13px 9px;overflow:auto}.brand,.server{width:48px;height:48px;border-radius:17px;background:#292a38;display:grid;place-items:center;font-weight:850;font-size:17px;color:#dedaff;flex:none;transition:.18s}.brand{background:linear-gradient(145deg,#a293ff,#6954e8);color:#fff;box-shadow:0 7px 20px #7864ff35}.server:hover,.server.active{border-radius:14px;background:var(--accent);color:#fff}.server.active:before{content:"";position:absolute;left:0;width:4px;height:28px;background:white;border-radius:0 5px 5px 0}.server{position:relative}.server.add{color:var(--green);font-size:25px}.rail-line{height:1px;width:30px;background:#393a49}
-.sidebar{background:var(--side);display:flex;flex-direction:column;min-width:0}.workspace{height:65px;border-bottom:1px solid var(--line);padding:0 17px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:800}.workspace small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}.side-scroll{padding:15px 10px;overflow:auto;flex:1}.section{display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.1em;margin:12px 0 7px}.section button{background:transparent;color:var(--muted);font-size:19px}.channel,.nav-item{width:100%;height:36px;display:flex;align-items:center;gap:9px;padding:0 10px;border-radius:7px;color:#b8b9c8;background:transparent;text-align:left;margin:2px 0}.channel:hover,.nav-item:hover{background:#2b2c39;color:white}.channel.active,.nav-item.active{background:#363646;color:white}.hash{font-size:19px;color:#898ba0}.voice-box{margin:13px 4px;padding:12px;background:#292a37;border-radius:10px}.voice-box b{font-size:12px}.voice-box p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.45}.profile{height:68px;background:#191a23;padding:10px;display:flex;align-items:center;gap:9px}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#9c8cff,#5948c7);display:grid;place-items:center;font-weight:800;color:white;flex:none}.profile-info{flex:1;min-width:0}.profile-info b{font-size:12px}.profile-info small{display:block;color:var(--green);font-size:10px;margin-top:3px}.icon-btn{background:transparent;color:#b5b6c5;border-radius:7px;padding:8px;font-size:16px}.icon-btn:hover{background:#343542;color:white}
-.main{display:flex;flex-direction:column;min-width:0;background:var(--main)}.topbar{height:65px;border-bottom:1px solid #383947;display:flex;align-items:center;padding:0 22px;gap:10px}.topbar .channel-name{font-weight:800}.topic{color:var(--muted);font-size:12px;border-left:1px solid #4a4b59;padding-left:12px;margin-left:4px}.top-actions{margin-left:auto;display:flex;gap:5px}.top-actions button{background:transparent;color:#b5b6c5;padding:9px;border-radius:8px;font-size:17px}.top-actions button:hover{background:#383947;color:white}.messages{flex:1;overflow:auto;padding:23px max(20px,4vw) 20px}.welcome{padding:10px 0 22px;border-bottom:1px solid #3a3b49;margin-bottom:20px}.welcome-mark{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#a092ff,#6954e8);display:grid;place-items:center;font-size:25px;font-weight:900;margin-bottom:14px;box-shadow:0 8px 24px #7864ff33}.welcome h1{font-size:23px;margin:0 0 7px}.welcome p{margin:0;color:var(--muted);font-size:13px}.date{text-align:center;color:#898b9d;font-size:10px;font-weight:800;letter-spacing:.1em;margin:18px 0}.message{display:flex;gap:12px;margin:17px 0}.message .avatar{width:38px;height:38px}.msg-content{min-width:0}.msg-head{display:flex;align-items:center;gap:8px;margin:1px 0 5px}.msg-head b{font-size:13px}.msg-head time{color:#85879a;font-size:10px}.msg-content p{margin:0;color:#dedee8;line-height:1.55;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}.empty{text-align:center;color:var(--muted);padding:40px 10px}.composer-wrap{padding:0 22px 21px}.composer{min-height:52px;background:#353643;border-radius:12px;display:flex;align-items:center;padding:0 12px;gap:10px}.composer button{background:transparent;color:#b7b8c7;font-size:20px}.composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:13px}.composer input::placeholder{color:#9a9bad}.send{background:var(--accent)!important;color:white!important;border-radius:8px;padding:9px 13px!important;font-size:12px!important;font-weight:800}.send:hover{background:var(--accent2)!important}
-.members{background:var(--side);padding:20px 13px;overflow:auto;border-left:1px solid #30313c}.member-title{font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.1em;margin:6px 8px 13px}.member{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:7px;color:#c9cad5;font-size:12px}.member .avatar{width:29px;height:29px;font-size:11px}.status{width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:auto}.status.idle{background:#e8b75b}.invite{font-size:12px;color:var(--muted);line-height:1.5;padding:0 8px}
-.modal-bg{position:fixed;inset:0;background:#090a10c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-bg.show{display:flex}.modal{width:min(430px,100%);background:#292a37;border:1px solid #454657;border-radius:16px;padding:24px;box-shadow:0 20px 80px #0009}.modal h2{margin:0 0 8px;font-size:21px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.modal input{width:100%;background:#1b1c26;border:1px solid #494a5b;color:white;padding:12px;border-radius:8px;outline:none;margin:10px 0 16px}.modal input:focus{border-color:var(--accent)}.modal-actions{display:flex;justify-content:flex-end;gap:9px}.modal-actions button{padding:10px 15px;border-radius:8px;background:#3b3c4a}.modal-actions .primary{background:var(--accent);font-weight:800}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#30313e;border:1px solid #494a5a;padding:11px 16px;border-radius:10px;color:#eee;font-size:12px;display:none;z-index:8;max-width:90vw;text-align:center}
-@media(max-width:920px){.app{grid-template-columns:66px 220px minmax(0,1fr)}.members{display:none}}@media(max-width:640px){.app{grid-template-columns:56px minmax(0,1fr)}.sidebar{display:none}.rail{padding:10px 5px}.brand,.server{width:42px;height:42px}.messages{padding:17px 13px}.composer-wrap{padding:0 11px 13px}.topbar{padding:0 13px}.topic{display:none}.welcome h1{font-size:20px}.top-actions button{padding:7px}}
-
-.auth-screen{position:fixed;inset:0;background:#11121bf2;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}
-.auth-card{width:min(430px,100%);background:#252633;border:1px solid #444557;border-radius:18px;padding:28px;box-shadow:0 20px 80px #0009}
-.auth-card h1{margin:0 0 8px;font-size:27px}.auth-card p{color:#a5a6b7;line-height:1.5;font-size:13px}
-.auth-card label{display:block;color:#c9cada;font-size:12px;margin:13px 0 6px}
-.auth-card input{width:100%;background:#171821;border:1px solid #48495a;color:white;padding:12px;border-radius:8px;outline:none}
-.auth-card button{background:#8874ff;color:white;padding:11px 15px;border-radius:8px;font-weight:800}
-.auth-password-wrap{display:flex;gap:8px;align-items:center}
-.auth-card .auth-password-wrap input{flex:1;min-width:0}
-.auth-card .auth-password-wrap .auth-toggle{background:#3a3b49;padding:12px 14px;white-space:nowrap}
-.auth-row{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}.auth-row .secondary{background:#3a3b49}
-.auth-note{font-size:12px!important;min-height:18px}.profile button{font-size:11px;background:#393a49;border-radius:7px;padding:7px}.profile-edit{background:#393a49!important;color:#eee!important}.profile-modal{width:min(460px,100%)}.profile-modal label{display:block;color:#c9cada;font-size:12px;margin:13px 0 6px}.profile-modal input{width:100%;background:#1b1c26;border:1px solid #494a5b;color:white;padding:12px;border-radius:8px;outline:none}.profile-modal input:focus{border-color:var(--accent)}.section .small-action{font-size:12px;background:#393a49;border-radius:6px;padding:5px 7px}
-
-/* Discord-inspired visual refresh: styling only; app behavior and Supabase logic stay unchanged. */
-:root{--bg:#313338;--rail:#1e1f22;--side:#2b2d31;--main:#313338;--panel:#383a40;--panel2:#404249;--line:#3f4147;--text:#f2f3f5;--muted:#949ba4;--accent:#5865f2;--accent2:#4752c4;--green:#23a559;--danger:#f23f43}
-body{background:var(--main);font-family:gg sans,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.app{grid-template-columns:72px 240px minmax(0,1fr) 240px}
-.rail{background:#1e1f22;gap:8px;padding:12px 10px}
-.brand,.server{width:48px;height:48px;border-radius:50%;background:#313338;color:#dbdee1;transition:border-radius .16s,background .16s}
-.brand{border-radius:16px;background:#5865f2;color:#fff;box-shadow:none}
-.server:hover,.server.active{border-radius:16px;background:#5865f2;color:#fff}
-.server.active:before{height:36px;background:#fff}
-.server.add{color:#23a559}
-.rail-line{background:#35363c}
-.sidebar,.members{background:#2b2d31}
-.workspace{height:48px;padding:0 16px;border-bottom:1px solid #1f2023;font-size:15px}
-.side-scroll{padding:14px 8px}
-.section{padding:0 8px;color:#949ba4;font-size:11px;letter-spacing:.08em}
-.channel,.nav-item{height:34px;border-radius:5px;color:#b5bac1;gap:8px}
-.channel:hover,.nav-item:hover{background:#35373c;color:#dbdee1}
-.channel.active,.nav-item.active{background:#404249;color:#fff}
-.hash{color:#80848e}
-.voice-box{background:#232428;border-radius:8px}
-.profile{height:54px;background:#232428;padding:8px}
-.profile .avatar,.message .avatar,.member .avatar{border-radius:50%}
-.profile button{background:transparent}
-.profile button:hover{background:#35373c}
-.main{background:#313338}
-.topbar{height:48px;border-bottom:1px solid #26272b;padding:0 16px}
-.topbar .channel-name{font-size:15px}
-.top-actions button{color:#b5bac1}
-.top-actions button:hover{background:#404249;color:#fff}
-.messages{padding:20px max(20px,4vw) 20px}
-.welcome{border-bottom:1px solid #3f4147}
-.welcome-mark{border-radius:16px;background:#5865f2;box-shadow:none}
-.welcome h1{font-size:22px}
-.message{gap:16px;margin:18px 0}
-.message .avatar{width:40px;height:40px}
-.msg-head b{font-size:14px}
-.msg-content p{font-size:14px;color:#dbdee1;line-height:1.5}
-.composer-wrap{padding:0 22px 24px}
-.composer{background:#383a40;border-radius:8px;min-height:44px}
-.composer input{font-size:14px}
-.composer button{color:#b5bac1}
-.send{background:#5865f2!important;border-radius:6px}
-.send:hover{background:#4752c4!important}
-.members{border-left:0;padding:18px 12px}
-.member-title{color:#949ba4;font-size:11px}
-.member{border-radius:5px;color:#dbdee1}
-.member:hover{background:#35373c}
-.modal{background:#313338;border:0;border-radius:8px}
-.modal input{background:#1e1f22;border:0;border-radius:4px}
-.modal-actions button{border-radius:4px}
-.modal-actions .primary{background:#5865f2}
-.auth-screen{background:#313338}
-.auth-card{background:#2b2d31;border:0;border-radius:8px;box-shadow:0 8px 24px #0004}
-.auth-card input{background:#1e1f22;border:0;border-radius:4px}
-.auth-card button{background:#5865f2;border-radius:4px}
-.auth-card .auth-row .secondary,.auth-card .auth-password-wrap .auth-toggle{background:#404249}
-.toast{background:#232428;border:1px solid #3f4147}
-@media(max-width:920px){.app{grid-template-columns:66px 220px minmax(0,1fr)}}
-@media(max-width:640px){.app{grid-template-columns:56px minmax(0,1fr)}}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="description" content="Discover fresh breakfast, brunch and lunch at First Watch in Marlton, New Jersey. View menu highlights, find us and order online.">
+  <title>First Watch | Fresh Breakfast, Brunch & Lunch in Marlton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#f8f5ed;--paper:#fffdf8;--ink:#263b35;--green:#315b49;--green2:#214637;--gold:#e7b84b;--muted:#69766e;--line:#e7e1d5;--shadow:0 18px 50px #263b3514}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .top-note{background:var(--green2);color:#fff;text-align:center;padding:9px 15px;font-size:12px;letter-spacing:.04em}.top-note a{text-decoration:underline;text-underline-offset:3px}
+    header{height:82px;display:flex;align-items:center;background:#fffdf8eF;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10;border-bottom:1px solid #e7e1d5}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.12em;font-size:19px;color:var(--green)}.sun{width:39px;height:39px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px;line-height:1}
+    .links{display:flex;align-items:center;gap:29px;font-size:13px;font-weight:700;color:#52645a}.links a:hover{color:var(--green)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--green);color:white;padding:13px 22px;font-size:13px;font-weight:700;transition:.2s;border:0}.nav-cta:hover,.btn:hover{background:var(--green2);transform:translateY(-1px)}.menu-toggle{display:none;background:none;border:0;font-size:25px;color:var(--green)}
+    .hero{padding:62px 0 76px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:.93fr 1.07fr;align-items:center;gap:48px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.eyebrow:before{content:"";width:25px;height:2px;background:var(--gold)}
+    h1,h2,h3{font-family:"Playfair Display",Georgia,serif}h1{font-size:clamp(44px,6vw,76px);line-height:1.04;letter-spacing:-.04em;margin:19px 0}.hero p{font-size:16px;line-height:1.8;color:var(--muted);max-width:470px}.hero-actions{display:flex;align-items:center;gap:13px;margin-top:28px;flex-wrap:wrap}.btn-outline{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b8c3b9;border-radius:999px;padding:12px 21px;font-size:13px;font-weight:700;color:var(--green)}.btn-outline:hover{background:#edf0e8}.rating{display:flex;align-items:center;gap:9px;margin-top:28px;font-size:12px;color:var(--muted)}.stars{color:#d49c2e;letter-spacing:2px;font-size:14px}.hero-visual{position:relative}.hero-photo{width:100%;height:510px;object-fit:cover;border-radius:46% 46% 18px 18px;box-shadow:var(--shadow)}.photo-tag{position:absolute;left:-28px;bottom:35px;background:var(--paper);padding:17px 21px;border-radius:13px;box-shadow:var(--shadow);font-size:12px;color:var(--muted)}.photo-tag strong{display:block;font-family:"Playfair Display",serif;font-size:20px;color:var(--green);margin-bottom:3px}
+    .quick-info{background:var(--green);color:#fff;padding:25px 0}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.info{display:flex;align-items:center;justify-content:center;gap:13px}.info-icon{width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#f0cb73}.info b{display:block;font-size:13px}.info span{display:block;font-size:11px;color:#d5e0d8;margin-top:4px}
+    section{padding:88px 0}.section-head{text-align:center;max-width:630px;margin:0 auto 40px}.section-head .eyebrow{justify-content:center}.section-head h2{font-size:clamp(34px,4vw,49px);margin:13px 0}.section-head p{font-size:14px;line-height:1.8;color:var(--muted)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.dish{background:var(--paper);border-radius:17px;overflow:hidden;box-shadow:0 8px 28px #263b350a;transition:.2s}.dish:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.dish img{width:100%;height:210px;object-fit:cover;display:block}.dish-body{padding:20px}.dish-body h3{font-size:22px;margin:0 0 8px}.dish-body p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.popular{display:inline-block;color:#916c20;background:#f8efd8;border-radius:30px;padding:5px 9px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px}.menu-more{text-align:center;margin-top:34px}
+    .story{background:#edf0e8}.story-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}.story-image{width:100%;height:430px;object-fit:cover;border-radius:18px}.story-copy h2{font-size:clamp(34px,4vw,48px);line-height:1.1;margin:15px 0}.story-copy p{font-size:14px;line-height:1.9;color:var(--muted)}.story-points{display:flex;gap:24px;margin-top:25px;flex-wrap:wrap}.story-points strong{display:block;font-family:"Playfair Display",serif;font-size:22px;color:var(--green)}.story-points span{font-size:11px;color:var(--muted)}
+    .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.visit-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:30px}.visit-card h3{font-size:25px;margin:0 0 18px}.visit-row{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}.visit-row:last-child{border:0}.visit-row .symbol{color:#bd8d32;font-size:18px;width:22px}.visit-row small{display:block;color:var(--muted);font-size:11px}.visit-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.map-card{min-height:330px;border-radius:17px;overflow:hidden;background:linear-gradient(135deg,#dce5d8,#f0e8d6);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;position:relative}.map-card:before,.map-card:after{content:"";position:absolute;width:140%;height:1px;background:#fff9;transform:rotate(-22deg)}.map-card:after{transform:rotate(32deg)}.map-inner{position:relative;z-index:1;background:#fffdf8ed;border-radius:16px;padding:28px;box-shadow:var(--shadow);max-width:330px}.map-pin{font-size:28px;color:#b27d26}.map-inner h3{font-size:25px;margin:8px 0}.map-inner p{font-size:12px;line-height:1.7;color:var(--muted)}
+    .closing{background:var(--green2);color:#fff;text-align:center;padding:75px 20px}.closing h2{font-size:clamp(34px,5vw,53px);margin:0 0 13px}.closing p{color:#d7e1d9;font-size:14px;margin:0 auto 25px;max-width:520px;line-height:1.7}.closing .btn{background:var(--gold);color:#253b31}.closing .btn:hover{background:#f0c967}
+    footer{background:#192f26;color:#dbe4dc;padding:32px 0}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{font-weight:800;letter-spacing:.12em}.footer-small{font-size:10px;color:#a9b9ad;line-height:1.7}.footer-links{display:flex;gap:19px;font-size:11px}.footer-links a:hover{color:#f0cb73}
+    @media(max-width:850px){.hero-grid{gap:25px}.hero-photo{height:420px}.links{gap:16px}.menu-grid{gap:14px}.dish img{height:175px}.story-grid{gap:30px}}
+    @media(max-width:680px){.wrap{width:min(100% - 30px,520px)}header{height:69px}.menu-toggle{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:20px 25px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.links.open{display:flex}.nav-cta{padding:10px 15px;font-size:11px}.brand{font-size:16px}.sun{width:34px;height:34px}.hero{padding:42px 0 52px}.hero-grid,.story-grid,.visit-grid{grid-template-columns:1fr}.hero-photo{height:360px;border-radius:35% 35% 16px 16px}.photo-tag{left:8px;bottom:17px}.hero p{font-size:14px}.info-grid{grid-template-columns:1fr;gap:18px}.info{justify-content:flex-start;padding-left:10%}section{padding:65px 0}.menu-grid{grid-template-columns:1fr}.dish img{height:220px}.story-image{height:300px;order:2}.story-copy{order:1}.visit-card{padding:23px}.footer-row{justify-content:center;text-align:center}.footer-links{justify-content:center;flex-wrap:wrap}}
+  </style>
 </head>
 <body>
-<div class="app">
- <aside class="rail" aria-label="NEXO servers"><div class="brand" title="NEXO home">N</div><div class="rail-line"></div><div id="serverList"></div><button class="server add" id="addServer" title="Create server">+</button><button class="server" id="joinServer" title="Join with invite code">↗</button></aside>
- <aside class="sidebar">
-  <div class="workspace"><div><span id="workspaceName">NEXO</span><small>Your space to connect</small></div><span style="color:var(--muted)">⌄</span></div>
-  <div class="side-scroll">
-   <div class="section">DIRECT MESSAGES <button id="addFriend" title="Add a friend">＋</button></div>
-   <button class="nav-item active" data-view="general"><span>✉</span> NEXO Lounge</button>
-   <div class="section" style="margin-top:23px">TEXT CHANNELS <button id="addChannel" title="Add channel">＋</button></div>
-   <div id="channelList"></div>
-   <div class="section" style="margin-top:23px">VOICE CHANNELS</div>
-   <button class="channel voice" data-voice="Lounge"><span>◖))</span> Lounge</button>
-   <button class="channel voice" data-voice="Gaming room"><span>◖))</span> Gaming room</button>
-   <div class="voice-box"><b>◉ Voice rooms</b><p>Choose a voice room to see how the community call area will work.</p></div>
-  </div>
-  <div class="profile"><div class="avatar" id="profileAvatar">?</div><div class="profile-info"><b id="profileName">Not signed in</b><small id="profileStatus">Sign in to chat</small></div><button class="profile-edit" id="editProfileBtn" title="Edit profile">Edit</button><button id="signOutBtn" title="Sign out">Exit</button></div>
- </aside>
- <main class="main">
-  <header class="topbar"><span class="hash" id="headerIcon">#</span><span class="channel-name" id="currentChannel">general</span><span class="topic" id="topic">Welcome to your community</span><div class="top-actions"><button title="Voice call" data-call="Voice call">☎</button><button title="Video call" data-call="Video call">▣</button><button title="Search messages" id="searchBtn">⌕</button><button title="Notifications" id="notifyBtn">♧</button></div></header>
-  <section class="messages" id="messages"><div class="welcome"><div class="welcome-mark">N</div><h1>Welcome to NEXO</h1><p>This is your space to connect. Say hello and make yourself at home.</p></div><div class="date">TODAY</div><div class="message"><div class="avatar">N</div><div class="msg-content"><div class="msg-head"><b>NEXO Guide</b><time>Just now</time></div><p>Welcome! Your NEXO preview is ready. Send a message below to get started.</p></div></div></section>
-  <div class="composer-wrap"><div class="composer"><button id="attachBtn" title="Attachment">＋</button><input id="messageInput" placeholder="Message #general" autocomplete="off" maxlength="2000"><button id="emojiBtn" title="Add emoji">☺</button><button class="send" id="sendMessage">Send</button></div></div>
- </main>
- <aside class="members"><div class="member-title">ONLINE — 3</div><div class="member"><div class="avatar">M</div>my_nexo<span class="status"></span></div><div class="member"><div class="avatar" style="background:linear-gradient(135deg,#e3a86f,#bd6b92)">A</div>Alex<span class="status"></span></div><div class="member"><div class="avatar" style="background:linear-gradient(135deg,#4fbdac,#3972a8)">J</div>Jordan<span class="status idle"></span></div><div class="member-title" style="margin-top:25px">INVITE YOUR FRIENDS</div><p class="invite">Your community is better with friends. Invite people to join the conversation.</p></aside>
-</div>
-<div class="auth-screen" id="authScreen"><div class="auth-card"><div class="welcome-mark">N</div><h1>Welcome to NEXO</h1><p>Sign in or create an account to use real servers and shared chat.</p><label for="authUsername">Username (for new accounts)</label><input id="authUsername" autocomplete="username" placeholder="your_username" maxlength="24"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"><label for="authPassword">Password</label><div class="auth-password-wrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button class="auth-toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false">Show</button></div><div class="auth-row"><button id="signInBtn">Sign in</button><button class="secondary" id="signUpBtn">Create account</button></div><div class="auth-row" style="margin-top:9px"><button class="secondary" type="button" id="forgotPasswordBtn">Forgot password?</button></div><div class="auth-row" style="margin-top:9px"><button class="secondary" type="button" id="resendConfirmBtn">Resend confirmation email</button></div><p class="auth-note" id="authNote">Supabase setup is required before sign-in can work.</p><div id="recoveryPanel" style="display:none;margin-top:14px"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><div class="auth-row"><button type="button" id="saveNewPasswordBtn">Save new password</button></div></div></div></div><div class="modal-bg" id="modal"><div class="modal"><h2 id="modalTitle">Create a server</h2><p id="modalText">Give your new community a name.</p><input id="modalInput" maxlength="32" placeholder="My new server"><div class="modal-actions"><button id="cancelModal">Cancel</button><button class="primary" id="confirmModal">Create</button></div></div></div><div class="modal-bg" id="profileModal"><div class="modal profile-modal"><h2>Edit your profile</h2><p>Update the name people see on NEXO.</p><label for="editDisplayName">Display name</label><input id="editDisplayName" maxlength="32" placeholder="Your display name"><label for="editUsername">Username</label><input id="editUsername" maxlength="24" placeholder="your_username"><div class="modal-actions" style="margin-top:18px"><button id="cancelProfileEdit">Cancel</button><button class="primary" id="saveProfileEdit">Save changes</button></div></div></div><div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-const createClient = window.supabase?.createClient;
-const cfg = window.NEXO_CONFIG || {};
-const ready = Boolean(cfg.url && cfg.anonKey && !cfg.url.includes("YOUR_") && !cfg.anonKey.includes("YOUR_"));
-const db = ready && createClient ? createClient(cfg.url, cfg.anonKey) : null;
-const $ = (s) => document.querySelector(s);
-let user = null, profile = null, activeServer = null, activeChannel = null, channelRows = [], messageSub = null;
-const messagesEl = $("#messages"), input = $("#messageInput"), modal = $("#modal"), modalInput = $("#modalInput");
-let modalMode = "server";
-function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.style.display="none",3200)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function setAuthNote(t){$("#authNote").textContent=t}
-function showAuth(){ $("#authScreen").style.display="flex"; }
-function hideAuth(){ $("#authScreen").style.display="none"; }
-function showModal(title,desc,placeholder,mode){modalMode=mode;$("#modalTitle").textContent=title;$("#modalText").textContent=desc;modalInput.placeholder=placeholder;modalInput.value="";modal.classList.add("show");modalInput.focus()}
-function closeModal(){modal.classList.remove("show")}
-function displayMessage(m){
- const row=document.createElement("div");row.className="message";row.dataset.message=m.id;
- const av=document.createElement("div");av.className="avatar";av.textContent=(m.profiles?.display_name||m.profiles?.username||"U").slice(0,1).toUpperCase();
- const body=document.createElement("div");body.className="msg-content";
- const head=document.createElement("div");head.className="msg-head";
- const name=document.createElement("b");name.textContent=m.profiles?.display_name||m.profiles?.username||"NEXO user";
- const time=document.createElement("time");time.textContent=new Date(m.created_at).toLocaleString();
- head.append(name,time);
- const p=document.createElement("p");p.textContent=m.content;
- body.append(head,p);row.append(av,body);messagesEl.append(row);
-}
-function clearMessages(title){
- messagesEl.innerHTML='<div class="welcome"><div class="welcome-mark">N</div><h1>'+esc(title)+'</h1><p>Messages are shared with members of this channel.</p></div><div class="date">MESSAGES</div>';
-}
-async function loadMessages(){
- if(!activeChannel||!db)return;
- clearMessages("# "+activeChannel.name);
- const {data,error}=await db.from("messages").select("id,content,created_at,author_id,profiles(username,display_name)").eq("channel_id",activeChannel.id).order("created_at",{ascending:true}).limit(100);
- if(error){toast(error.message);return}
- if(!data?.length){const e=document.createElement("div");e.className="empty";e.textContent="No messages yet. Start the conversation!";messagesEl.append(e)}
- (data||[]).forEach(displayMessage);messagesEl.scrollTop=messagesEl.scrollHeight;
- if(messageSub)await db.removeChannel(messageSub);
- messageSub=db.channel("nexo-messages-"+activeChannel.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"channel_id=eq."+activeChannel.id},async payload=>{
-   const {data:row}=await db.from("messages").select("id,content,created_at,author_id,profiles(username,display_name)").eq("id",payload.new.id).single();
-   if(row && !messagesEl.querySelector('[data-message="'+row.id+'"]')) displayMessage(row);
-   messagesEl.scrollTop=messagesEl.scrollHeight;
- }).subscribe();
-}
-async function loadChannels(){
- if(!activeServer)return;
- const {data,error}=await db.from("channels").select("id,name,kind").eq("server_id",activeServer.id).order("created_at");
- if(error){toast(error.message);return}
- channelRows=data||[];
- const list=$("#channelList");list.innerHTML="";
- channelRows.filter(c=>c.kind==="text").forEach(c=>{
-   const b=document.createElement("button");b.className="channel"+(activeChannel?.id===c.id?" active":"");b.innerHTML='<span class="hash">#</span> '+esc(c.name);b.onclick=()=>selectChannel(c);list.append(b);
- });
- const voice=document.querySelectorAll("[data-voice]");
- voice.forEach((b,i)=>{const c=channelRows.filter(x=>x.kind==="voice")[i];b.style.display=c?"flex":"none";if(c){b.dataset.channelId=c.id;b.innerHTML="<span>◖))</span> "+esc(c.name)}});
- const first=channelRows.find(c=>c.kind==="text");
- if(first) await selectChannel(first);
- else {activeChannel=null;clearMessages("No text channels");}
-}
-async function selectChannel(c){
- activeChannel=c;$("#currentChannel").textContent=c.name;$("#headerIcon").textContent=c.kind==="voice"?"◖))":"#";$("#topic").textContent=activeServer.name+" · "+c.kind;input.placeholder="Message #"+c.name;
- [...$("#channelList").children].forEach(b=>b.classList.toggle("active",b.textContent.trim()===c.name));
- await loadMessages();
-}
-async function loadServers(){
- const {data,error}=await db.from("server_members").select("server_id,servers(id,name,invite_code)").eq("user_id",user.id);
- if(error){toast(error.message);return}
- const list=$("#serverList");list.innerHTML="";
- (data||[]).filter(x=>x.servers).forEach(row=>{
-   const s=row.servers;const b=document.createElement("button");b.className="server"+(activeServer?.id===s.id?" active":"");b.textContent=s.name.slice(0,1).toUpperCase();b.title=s.name;b.onclick=()=>selectServer(s);list.append(b);
- });
- if(!activeServer && data?.length) await selectServer(data[0].servers);
- else if(activeServer && !(data||[]).some(x=>x.server_id===activeServer.id)){activeServer=null;activeChannel=null;clearMessages("Choose a server");}
-}
-async function selectServer(s){activeServer=s;$("#workspaceName").textContent=s.name;drawServerButtons();await loadChannels()}
-function drawServerButtons(){const list=$("#serverList");[...list.children].forEach((b,i)=>b.classList.toggle("active",b.title===activeServer?.name))}
-async function loadProfile(){
- const {data,error}=await db.from("profiles").select("*").eq("id",user.id).single();
- if(error){toast("Profile loading: "+error.message);return}
- profile=data;renderProfile();
-}
-function renderProfile(){const label=profile?.display_name||profile?.username||"User";$("#profileName").textContent=label;$("#profileAvatar").textContent=label.slice(0,1).toUpperCase();$("#profileStatus").textContent="● Online"}
-function openProfileEditor(){if(!profile)return;$("#editDisplayName").value=profile.display_name||"";$("#editUsername").value=profile.username||"";$("#profileModal").classList.add("show")}
-async function saveProfileEditor(){const display_name=$("#editDisplayName").value.trim();const username=$("#editUsername").value.trim().toLowerCase();if(!/^[a-z0-9_]{2,24}$/.test(username)){toast("Username must be 2–24 letters, numbers, or underscores.");return}if(!display_name||display_name.length>32){toast("Enter a display name (1–32 characters).");return}const {data,error}=await db.from("profiles").update({display_name,username}).eq("id",user.id).select("id,username,display_name").single();if(error){toast(error.message);return}profile={...profile,...data};renderProfile();$("#profileModal").classList.remove("show");toast("Profile updated.")}
-async function afterLogin(){
- const {data}=await db.auth.getSession();user=data.session?.user||null;
- if(!user){showAuth();return}
- hideAuth();await loadProfile();await loadServers();
-}
-async function signIn(){
- if(!db){setAuthNote("First create your Supabase project and add its Project URL and publishable key to config.js.");return}
- const email=$("#authEmail").value.trim(),password=$("#authPassword").value;
- if(!email||!password){setAuthNote("Enter your email and password.");return}
- setAuthNote("Signing in...");
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){setAuthNote(error.message);return}
- await afterLogin();
-}
-async function resendConfirmation(){if(!db){setAuthNote("Supabase is not connected.");return}const email=$("#authEmail").value.trim();if(!email){setAuthNote("Enter your email first, then press Resend confirmation email.");$("#authEmail").focus();return}setAuthNote("Sending confirmation email...");const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(error){setAuthNote(error.message);return}setAuthNote("If this account is waiting for confirmation, a new email has been sent. Check your inbox and spam folder.");}
-async function sendPasswordReset(){
- if(!db){setAuthNote("Supabase is not connected.");return}
- const email=$("#authEmail").value.trim();
- if(!email){setAuthNote("Enter your email first, then press Forgot password?");$("#authEmail").focus();return}
- setAuthNote("Sending password reset email...");
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
- if(error){setAuthNote(error.message);return}
- setAuthNote("If this email has an account, Supabase will send a password reset link. Check your inbox and spam folder.");
-}
-function showRecoveryMode(){
- $("#authUsername").style.display="none";document.querySelector('label[for="authUsername"]').style.display="none";
- $("#authEmail").style.display="none";document.querySelector('label[for="authEmail"]').style.display="none";
- $("#authPassword").parentElement.style.display="none";document.querySelector('label[for="authPassword"]').style.display="none";
- document.querySelectorAll(".auth-row").forEach(row=>row.style.display="none");
- $("#recoveryPanel").style.display="block";
- setAuthNote("Choose a new password for your NEXO account.");
-}
-async function saveNewPassword(){
- const password=$("#newPassword").value;
- if(password.length<8){setAuthNote("Your new password must have at least 8 characters.");return}
- setAuthNote("Saving your new password...");
- const {error}=await db.auth.updateUser({password});
- if(error){setAuthNote(error.message);return}
- $("#recoveryPanel").style.display="none";
- setAuthNote("Password changed successfully. You can now use your new password.");
- await afterLogin();
-}
-async function signUp(){
- if(!db){setAuthNote("First create your Supabase project and add its Project URL and publishable key to config.js.");return}
- const email=$("#authEmail").value.trim(),password=$("#authPassword").value,username=$("#authUsername").value.trim().toLowerCase();
- if(!email||password.length<8||!/^[a-z0-9_]{2,24}$/.test(username)){setAuthNote("Use a valid email, password with 8+ characters, and username (2–24 letters/numbers/_).");return}
- setAuthNote("Creating your account...");
- const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name:username}}});
- if(error){setAuthNote(error.message);return}
- if(!data.session){setAuthNote("Account created! Check your email to confirm, then sign in.");return}
- await afterLogin();
-}
-async function sendMessage(){
- const content=input.value.trim();if(!content||!activeChannel||!user)return;
- input.value="";
- const {error}=await db.from("messages").insert({channel_id:activeChannel.id,author_id:user.id,content});
- if(error){toast(error.message);input.value=content}
-}
-async function createServer(name){
- const {data,error}=await db.rpc("create_server",{p_name:name});
- if(error){toast(error.message);return}
- const {data:server}=await db.from("servers").select("id,name,invite_code").eq("id",data).single();
- if(server){activeServer=server;await loadServers();await selectServer(server);toast("Server created. Invite code: "+server.invite_code)}
-}
-async function joinServer(code){
- const {data,error}=await db.rpc("join_server",{p_invite_code:code});
- if(error){toast(error.message);return}
- await loadServers();const {data:server}=await db.from("servers").select("id,name,invite_code").eq("id",data).single();if(server)await selectServer(server);toast("Joined "+(server?.name||"server")+"!");
-}
-async function createChannel(name){
- const safe=name.toLowerCase().replace(/[^a-z0-9- ]/g,"").trim().replace(/\s+/g,"-");
- const {error}=await db.from("channels").insert({server_id:activeServer.id,name:safe,kind:"text",created_by:user.id});
- if(error){toast(error.message);return}
- await loadChannels();toast("Channel created.");
-}
-$("#editProfileBtn").onclick=openProfileEditor;$("#cancelProfileEdit").onclick=()=>$("#profileModal").classList.remove("show");$("#saveProfileEdit").onclick=saveProfileEditor;$("#profileModal").addEventListener("click",e=>{if(e.target===$("#profileModal"))$("#profileModal").classList.remove("show")});
-$("#signInBtn").onclick=signIn;$("#signUpBtn").onclick=signUp;$("#forgotPasswordBtn").onclick=sendPasswordReset;$("#resendConfirmBtn").onclick=resendConfirmation;$("#saveNewPasswordBtn").onclick=saveNewPassword;
-$("#togglePassword").onclick=()=>{const field=$("#authPassword"),button=$("#togglePassword");const show=field.type==="password";field.type=show?"text":"password";button.textContent=show?"Hide":"Show";button.setAttribute("aria-label",show?"Hide password":"Show password");button.setAttribute("aria-pressed",String(show));};
-$("#signOutBtn").onclick=async()=>{if(db){await db.auth.signOut();user=null;activeServer=null;activeChannel=null;showAuth();}};
-$("#sendMessage").onclick=sendMessage;input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
-$("#addServer").onclick=()=>showModal("Create a server","Choose a name for your new community.","Server name","server");
-$("#joinServer").onclick=()=>showModal("Join a server","Paste the invite code shared by a server member.","Invite code","join");
-$("#addChannel").onclick=()=>{if(!activeServer){toast("Choose a server first.");return}showModal("Create a channel","Create a text channel in this server.","channel-name","channel")};
-$("#addFriend").onclick=()=>toast("Friend requests and direct messages are the next feature to connect.");
-$("#cancelModal").onclick=closeModal;modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
-$("#confirmModal").onclick=async()=>{const v=modalInput.value.trim();if(!v)return;closeModal();if(!db||!user){toast("Sign in first.");return}if(modalMode==="server")await createServer(v);if(modalMode==="join")await joinServer(v);if(modalMode==="channel")await createChannel(v)};
-$("#emojiBtn").onclick=()=>{input.value+="😊";input.focus()};
-$("#searchBtn").onclick=()=>toast("Message search is not connected yet.");
-$("#notifyBtn").onclick=()=>toast("You are all caught up.");
-document.querySelectorAll("[data-call]").forEach(b=>b.onclick=()=>toast("Voice/video calling is not implemented yet."));
-document.querySelectorAll("[data-voice]").forEach(b=>b.onclick=()=>toast("Voice channels are listed, but live audio is not implemented yet."));
-$("#attachBtn").onclick=()=>toast("File uploads are not implemented yet.");
-$("#muteBtn")?.addEventListener("click",()=>toast("Notification settings will be added later."));
-if(!db){setAuthNote(ready?"Supabase library did not load. Refresh the page or check your connection.":"Create your Supabase project, then add its Project URL and publishable key to config.js.")}
-else{
- db.auth.onAuthStateChange((event,session)=>{user=session?.user||null;if(event==="PASSWORD_RECOVERY"){showAuth();showRecoveryMode();}else if(!user){showAuth();}});
- afterLogin();
-}
-</script>
-</body></html>
+  <div class="top-note">Fresh starts here. <a href="https://order.firstwatch.com/" target="_blank" rel="noopener">Order online</a></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="First Watch home"><span class="sun">✳</span><span>FIRST WATCH</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+      <nav class="links" id="navLinks"><a href="#menu">Menu</a><a href="#our-way">Our Way</a><a href="#visit">Visit Us</a></nav>
+      <a class="nav-cta" href="https://order.firstwatch.com/" target="_blank" rel="noopener">ORDER ONLINE ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Good mornings start here</span>
+          <h1>A fresh way<br>to start your day.</h1>
+          <p>Wake up to fresh ingredients, feel-good favorites, and a bright place to enjoy breakfast, brunch, and lunch in Marlton.</p>
+          <div class="hero-actions"><a class="btn" href="#menu">EXPLORE THE MENU</a><a class="btn-outline" href="#visit">FIND OUR LOCATION</a></div>
+          <div class="rating"><span class="stars">★★★★★</span><strong>4.6 out of 5</strong><span>· 464 Google reviews</span></div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-photo" src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1100&q=85" alt="A fresh breakfast spread with pancakes, fruit and coffee">
+          <div class="photo-tag"><strong>Rise & shine</strong>Fresh flavor, every morning.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-info">
+      <div class="wrap info-grid">
+        <div class="info"><div class="info-icon">☀</div><div><b>Breakfast, brunch & lunch</b><span>Fresh choices for your morning</span></div></div>
+        <div class="info"><div class="info-icon">⌖</div><div><b>Marlton, New Jersey</b><span>341 NJ-70, Marlton, NJ</span></div></div>
+        <div class="info"><div class="info-icon">↗</div><div><b>Dine in or take it to go</b><span>Order online for pickup</span></div></div>
+      </div>
+    </div>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Made for your morning</span><h2>Fresh favorites to fall for.</h2><p>From bright and wholesome to sweet and satisfying, discover a few guest favorites. Menu items and availability may vary by location.</p></div>
+        <div class="menu-grid">
+          <article class="dish"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=85" alt="Avocado toast with fresh toppings"><div class="dish-body"><span class="popular">Guest favorite</span><h3>Avocado Toast</h3><p>Fresh, colorful, and full of flavor — a bright way to begin your day.</p></div></article>
+          <article class="dish"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=85" alt="French toast topped with fruit"><div class="dish-body"><span class="popular">Sweet favorite</span><h3>Floridian French Toast</h3><p>A delicious breakfast treat for a slow, sunny morning.</p></div></article>
+          <article class="dish"><img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=85" alt="Pancakes served with fruit"><div class="dish-body"><span class="popular">Worth waking up for</span><h3>Lemon Ricotta Pancakes</h3><p>A guest-loved pancake choice with a fresh, bright twist.</p></div></article>
+          <article class="dish"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=85" alt="Toast with greens and avocado"><div class="dish-body"><span class="popular">Fresh pick</span><h3>Pesto Chicken Power Bowl</h3><p>A savory bowl for a satisfying start to your afternoon.</p></div></article>
+          <article class="dish"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=85" alt="Fresh brunch plate"><div class="dish-body"><span class="popular">Brunch classic</span><h3>The Works Omelet</h3><p>A hearty classic for anyone who loves a savory breakfast.</p></div></article>
+          <article class="dish"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85" alt="Fresh baked breakfast pastry"><div class="dish-body"><span class="popular">A little extra</span><h3>Million Dollar Bacon</h3><p>A sweet-and-savory favorite guests often come back for.</p></div></article>
+        </div>
+        <div class="menu-more"><a class="btn" href="https://www.firstwatch.com/menu/" target="_blank" rel="noopener">VIEW THE FULL MENU ↗</a></div>
+      </div>
+    </section>
+
+    <section class="story" id="our-way">
+      <div class="wrap story-grid">
+        <img class="story-image" src="https://images.unsplash.com/photo-1498837409553-0f4a7f4b5a3a?auto=format&fit=crop&w=1000&q=85" alt="Fresh ingredients prepared for a meal">
+        <div class="story-copy"><span class="eyebrow">The First Watch way</span><h2>Fresh is our favorite ingredient.</h2><p>First Watch is known for a daytime menu made with fresh ingredients and plenty of choices. Whether you're meeting friends, sharing a family breakfast, or grabbing lunch, there's something to make the morning feel special.</p><p>Take a seat, slow down, and enjoy a fresh start in Marlton.</p><div class="story-points"><div><strong>Fresh</strong><span>Made for daytime</span></div><div><strong>Bright</strong><span>Feel-good favorites</span></div><div><strong>Local</strong><span>Your Marlton stop</span></div></div></div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Come say hello</span><h2>Find us in Marlton.</h2><p>We look forward to being part of your morning. Stop by for dine-in, takeout, or order online.</p></div>
+        <div class="visit-grid">
+          <div class="visit-card">
+            <h3>Plan your visit</h3>
+            <div class="visit-row"><span class="symbol">⌖</span><div><b>341 NJ-70, Marlton, NJ 08053</b><small>Located in Marlton Commons</small></div></div>
+            <div class="visit-row"><span class="symbol">☎</span><div><b><a href="tel:+18567028728">(856) 702-8728</a></b><small>Call the restaurant</small></div></div>
+            <div class="visit-row"><span class="symbol">◷</span><div><b>Daytime dining</b><small>Check the official listing for today's hours.</small></div></div>
+            <div class="visit-actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=First+Watch+341+NJ-70+Marlton+NJ+08053" target="_blank" rel="noopener">GET DIRECTIONS ↗</a><a class="btn-outline" href="https://order.firstwatch.com/" target="_blank" rel="noopener">ORDER ONLINE</a></div>
+          </div>
+          <div class="map-card"><div class="map-inner"><div class="map-pin">⌖</div><h3>First Watch Marlton</h3><p>341 NJ-70<br>Marlton, NJ 08053<br><br>Located in Marlton Commons</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=First+Watch+341+NJ-70+Marlton+NJ+08053" target="_blank" rel="noopener">OPEN IN MAPS ↗</a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing"><h2>Make today a fresh start.</h2><p>Bring your appetite and enjoy breakfast, brunch, or lunch at First Watch in Marlton.</p><a class="btn" href="https://order.firstwatch.com/" target="_blank" rel="noopener">ORDER ONLINE ↗</a></section>
+  </main>
+
+  <footer><div class="wrap footer-row"><div><div class="footer-brand">✳ FIRST WATCH</div><div class="footer-small">341 NJ-70, Marlton, NJ 08053 · (856) 702-8728</div></div><div class="footer-links"><a href="#menu">Menu</a><a href="#our-way">Our Way</a><a href="#visit">Visit</a><a href="https://www.firstwatch.com/" target="_blank" rel="noopener">Official First Watch website ↗</a></div><div class="footer-small">Independent student website concept. Not an official First Watch website.</div></div></footer>
+  <script>
+    const toggle=document.getElementById('menuToggle');
+    const links=document.getElementById('navLinks');
+    toggle.addEventListener('click',()=>links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>links.classList.remove('open')));
+  </script>
+</body>
+</html>
