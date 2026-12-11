@@ -1,31 +1,18 @@
-# NEXO
+# First Watch — Marlton Website
 
-NEXO is a community chat app in progress.
+A responsive, independent student website concept for First Watch in Marlton, New Jersey.
 
-## Supabase setup
+## Website
 
-1. Create a Supabase project on the Free plan.
-2. Open **SQL Editor**.
-3. Open `supabase/schema.sql` in this GitHub repository, copy all its contents, paste into SQL Editor, and run it.
-4. Open **Project Settings → API**. Copy the **Project URL** and **publishable key** (or legacy anon key).
-5. Open `config.js` in this repository and replace the two `YOUR_...` placeholders with those values.
-6. Never use a `service_role` or secret key in browser code or share it in chat.
+- Single-page responsive restaurant landing page in `index.html`.
+- Sections for menu highlights, restaurant story, location, and contact information.
+- Links to First Watch's official website, online ordering, and Google Maps directions.
+- No sign-in, chat, or Supabase backend is required.
 
-## Working after configuration
+## Location details
 
-- Email sign-up and sign-in.
-- Create servers with a default general text channel and a Lounge voice-channel placeholder.
-- Join servers using an invite code.
-- Create text channels (server admins/owners).
-- Send and receive shared text messages in real time.
-- Database access is restricted with Row Level Security.
+First Watch  
+341 NJ-70, Marlton, NJ 08053  
+(856) 702-8728
 
-## Still to build
-
-- Friends, friend requests, and direct messages UI.
-- Real voice and video calls (WebRTC signaling and media).
-- File uploads, notifications, moderation, and profile settings.
-
-## Hosting and free limits
-
-GitHub Pages can host the static website. Supabase's Free plan provides the backend within its published quotas and limits; it is not unlimited.
+This is an independent student project and is not an official First Watch website.
